@@ -3,6 +3,9 @@ FROM scratch AS ctx
 COPY build_files /
 COPY system_files /system_files
 
+# Clone steam-using-gamescope-guide helper scripts
+ADD https://github.com/shahnawazshahin/steam-using-gamescope-guide/archive/f1d4f5060c2a0150fc114730779623c2d1bbe204.tar.gz /steam-scripts.tar.gz
+
 # Base Image
 FROM ghcr.io/ublue-os/bazzite:stable
 ## Other possible base images include:
