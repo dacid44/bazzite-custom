@@ -28,3 +28,12 @@ cp -avf "/ctx/system_files"/. /
 
 # Create a /nix directory for the determinate systems installer to bind to
 mkdir /nix
+
+# Create a custom gamemode that renders at 1440x960
+mkdir -p -m 755 /etc/environment.d
+printf 'if [ "$CLIENT" = "steam-halfres" ]; then\n  export INTERNAL_WIDTH=1440\n  export INTERNAL_HEIGHT=960\nfi' >/etc/environment.d/gamescope-session-plus-steam-halfres.conf
+ln -s /usr/share/gamescope-session-plus/sessions.d/steam /usr/share/gamescope-session-plus/sessions.d/steam-halfres
+sed \
+  -e 's/gamescope-session-plus steam/gamescope-session-plus steam-halfres/' \
+  -e 's/Steam Gaming Mode/Steam Gaming Mode \(1440x960\)/' \
+  /usr/share/wayland-sessions/gamescope-session.desktop >/usr/share/wayland-sessions/gamescope-session-halfres.desktop
