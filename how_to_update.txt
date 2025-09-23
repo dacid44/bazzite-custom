@@ -1,0 +1,3 @@
+sudo just build
+sudo rpm-ostree update ostree-unverified-image:containers-storage:localhost/dacid44-bazzite-custom
+# ^ doesn't really need the image name, not sure it really does anything. `sudo rpm-ostree update` is probably fine
